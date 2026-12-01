@@ -63,3 +63,6 @@ class Deque:
 
   def clear(self):
     self.__items.clear()
+
+dq = Deque()
+print(dq.is_empty())
