@@ -53,6 +53,8 @@ class Stack:
     return deleted_item
 
   def peek(self):
+    if self.is_empty():
+      raise EmptyStackError("Stack is empty!")
     return self.start.data
     
 #Queue
@@ -96,6 +98,8 @@ class Queue:
 import unittest
 class Graph:
   def __init__(self, vertex_count):
+    if vertex_count < 1:
+      raise ValueError("A graph must have at least one vertex")
     self.adj_matrix = [[0 for j in range(vertex_count)] for i in range(vertex_count)]
     self.vertex_count = vertex_count
 
