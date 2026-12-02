@@ -1,3 +1,44 @@
+class QueueUnderflowError(IndexError):pass
+    
+#Queue
+class QueueNode:
+  def __init__(self, data, next=None):
+    self.data = data
+    self.next = next
+
+class Queue:
+  def __init__(self):
+    self.front = None
+    self.rear = None
+    self.size = 0
+
+  def __len__(self):
+    return self.size
+
+  def is_empty(self):
+    return self.front is None
+
+  def enqueue(self, data):
+    node = QueueNode(data)
+    if self.is_empty():
+      self.front = node
+    else:
+      self.rear.next = node
+    self.rear = node
+    self.size += 1
+
+  def dequeue(self):
+    if self.is_empty():
+      raise QueueUnderflowError("Cannot delete an item; 'Queue' is empty")
+    del_item = self.front.data
+    if self.front == self.rear:
+      self.front = self.rear = None
+    else:
+      self.front = self.front.next
+    self.size -= 1
+    return del_item
+
+
 class Graph:
   def __init__(self, vertex_count):
     self.adj_list = {vertex:[] for vertex in range(vertex_count)}
